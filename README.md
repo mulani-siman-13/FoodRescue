@@ -1,139 +1,84 @@
 # 🍽️ MealBridge
+### AI-Powered Food Rescue Platform
 
-## AI-Powered Food Rescue Platform
+MealBridge is an AI-powered food rescue platform designed to reduce food waste by connecting food donors, NGOs, and volunteers through a centralized digital solution.
 
-MealBridge is an AI-powered web application developed for the **AI for Good Hackathon 2026**. The platform connects restaurants with NGOs to reduce food waste by making surplus food donations faster, smarter, and more efficient.
+The platform aims to make surplus food donation more accessible, efficient, and organized, helping redirect excess food toward communities in need.
 
-Restaurants can upload details of surplus food, while NGOs can discover nearby donations and accept pickups before the food goes to waste. Integrated AI analyzes uploaded food images to provide valuable insights such as food type, estimated meals, freshness, and recommended pickup time.
-
----
-
-# 🌍 Problem Statement
-
-Millions of meals are wasted every day by restaurants, hotels, and catering services, while many people continue to face food insecurity. NGOs often struggle to identify available food donations quickly enough before the food becomes unsuitable for consumption.
-
-There is a need for a smart platform that efficiently connects food donors with organizations that can distribute surplus food to those in need and dont have any source of food.
+Developed as part of **AI for Good Hackathon 2026**.
 
 ---
 
-# 💡 Our Solution
+## 🌍 Problem Statement
 
-MealBridge provides a centralized platform where:
+Restaurants, hotels, and catering businesses generate significant amounts of surplus food, while many communities continue to experience food insecurity.
 
-- 🍽️ Restaurants can register food donations.
-- 🤖 AI analyzes uploaded food images automatically.
-- 📍 NGOs can view nearby available food donations.
-- 🚚 NGOs can accept pickups before food expires.
-- ❤️ Food reaches people instead of landfills.
+A lack of efficient coordination between food donors and NGOs makes it difficult to redistribute surplus food before it becomes unsuitable for consumption.
 
----
+## 💡 Our Solution
 
-# ✨ Key Features
+MealBridge aims to bridge this gap through technology.
 
-## 🏠 Home Dashboard
-
-- Modern and responsive landing page
-- Search nearby restaurants
-- Interactive donation map
-- Daily impact statistics
-- Simple and user-friendly interface
+- 🍽️ Food donors can register surplus food donations.
+- 🤖 AI-assisted food image analysis provides useful food insights.
+- 📍 NGOs can discover available food donations.
+- 🚚 Volunteers can support food pickup and delivery.
+- ❤️ Surplus food can reach people instead of landfills.
 
 ---
 
-## 🍴 Restaurant Portal
+## ✨ Key Features
 
-Restaurants can:
+### 🏠 Home Dashboard
+- Responsive landing page.
+- Food rescue information and impact statistics.
+- Donation platform navigation.
 
-- Enter donation details
-- Upload food images
-- Receive instant AI-powered food analysis
+### 🍴 Donor Portal
+- Register food donations.
+- Enter food quantity and details.
+- Upload food images for AI analysis.
 
-The AI automatically provides:
+### 🤖 AI Food Analysis
+Integrated Google Gemini API for image-based food analysis, including:
+- Food identification.
+- Estimated meal information.
+- Freshness-related insights.
+- Recommended pickup window.
 
-- 🍛 Food Identification
-- 🍽️ Estimated Number of Meals
-- 🥗 Freshness Prediction
-- ⏰ Recommended Pickup Time
+### 📦 Live Donations
+- Browse available food donations.
+- View food details and quantities.
+- Identify donation opportunities.
 
----
+### 🚚 Pickups and History
+- View donation and pickup information.
+- Maintain a record of food rescue activities.
 
-## 📦 Live Donations
-
-NGOs can:
-
-- Browse available food donations
-- View restaurant details
-- Check food quantity
-- View pickup deadlines
-- Prioritize urgent donations
-
----
-
-## 🚚 My Pickups
-
-- Track accepted pickups
-- View pickup history
-- Access route information
-
----
-
-## ℹ️ About
-
-Provides information about:
-
-- MealBridge's mission
-- Objectives
-- Food waste awareness
-- Social impact
+### 🔐 Backend and Database
+- User registration API.
+- Password hashing using bcrypt.
+- PostgreSQL database integration.
+- Express.js REST API.
 
 ---
 
-# 🤖 AI Integration
+## 🛠️ Technology Stack
 
-MealBridge uses **Google Gemini AI** to analyze uploaded food images.
-
-The AI examines the uploaded image and predicts:
-
-- 🍛 Food Type
-- 🍽️ Estimated Meals
-- 🥗 Freshness Status
-- ⏰ Recommended Pickup Window
-
-This enables NGOs to make faster and better decisions during food rescue operations.
-
----
-
-# 🛠️ Tech Stack
-
-### Frontend
-
-- HTML5
-- CSS3
-- JavaScript
-
-### Backend
-
-- Node.js
-- Express.js
-- Multer
-
-### Artificial Intelligence
-
-- Google Gemini API
-
-### Maps
-
-- Leaflet.js
-- OpenStreetMap
-
-### Version Control
-
-- Git
-- GitHub
+| Category | Technologies |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| Backend | Node.js, Express.js |
+| Database | PostgreSQL |
+| AI Integration | Google Gemini API |
+| Authentication | bcrypt |
+| File Handling | Multer |
+| Maps | Leaflet.js, OpenStreetMap |
+| Version Control | Git, GitHub |
 
 ---
 
-# 📂 Project Structure
+## 🏗️ Project Structure
 
 ```text
 MealBridge/
@@ -142,109 +87,134 @@ MealBridge/
 ├── js/
 ├── images/
 ├── server/
+│   ├── auth.js
+│   ├── db.js
+│   ├── server.js
+│   └── package.json
 │
 ├── index.html
 ├── donate.html
 ├── donations.html
 ├── history.html
-├── about.html
-│
+├── package.json
+├── package-lock.json
 └── README.md
 ```
 
 ---
 
-# 🚀 Getting Started
+## 🚀 Getting Started
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-username/MealBridge.git
+git clone YOUR_GITHUB_REPOSITORY_URL
 ```
 
 ### 2. Navigate to the project
 
 ```bash
-cd MealBridge
+cd FoodRescue
 ```
 
 ### 3. Install dependencies
+
+Install the root project dependencies:
 
 ```bash
 npm install
 ```
 
-### 4. Configure Environment Variables
+Install backend dependencies if the server has its own package.json:
 
-Create a `.env` file inside the `server` folder and add:
-
-```env
-GEMINI_API_KEY=YOUR_API_KEY
+```bash
+cd server
+npm install
 ```
 
-### 5. Start the backend server
+### 4. Configure Environment Variables
+
+Create a `.env` file inside the `server` folder.
+
+Add your own credentials:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=mealbridge_db
+DB_USER=postgres
+DB_PASSWORD=your_postgresql_password
+```
+
+### 5. Set up PostgreSQL
+
+- Install PostgreSQL.
+- Create a database named `mealbridge_db`.
+- Execute the project's database schema SQL scripts.
+
+### 6. Start the backend
+
+From the `server` directory:
 
 ```bash
 node server.js
 ```
 
-### 6. Run the frontend
+The backend server runs at:
 
-Open the project using **Live Server** in VS Code.
+```text
+http://localhost:3000
+```
 
----
-# 📸 Project Screenshots
+### 7. Run the frontend
 
-<table>
-<tr>
-<td align="center"><strong>🏠 Home Page</strong></td>
-<td align="center"><strong>🤖 AI Food Analysis</strong></td>
-</tr>
-
-<tr>
-<td><img src="screenshots/Home.PNG" width="100%"></td>
-<td><img src="screenshots/ai-analysis.PNG" width="100%"></td>
-</tr>
-
-<tr>
-<td align="center"><strong>📍 Live Donations</strong></td>
-<td align="center"><strong>🗺️ Live Map</strong></td>
-</tr>
-
-<tr>
-<td><img src="screenshots/live-donations.PNG" width="100%"></td>
-<td><img src="screenshots/live-map.PNG" width="100%"></td>
-</tr>
-
-<tr>
-<td align="center"><strong>🚚 My Pickups</strong></td>
-<td align="center"><strong>ℹ️ About Page</strong></td>
-</tr>
-
-<tr>
-<td><img src="screenshots/my-pickups.PNG" width="100%"></td>
-<td><img src="screenshots/About.PNG" width="100%"></td>
-</tr>
-</table>
-
-# 👥 Team Humanova
-
-- **Siman Mulani**
-- **Bhagyashree Patil**
-- **Sidhika Pandilwar**
+Open the project in VS Code and launch the frontend using Live Server.
 
 ---
 
-# ❤️ Built For
+## 📸 Project Screenshots
+
+Add screenshots of the actual application inside a `screenshots/` directory.
+
+Suggested screenshots:
+
+- Home Dashboard
+- Donor Portal
+- AI Food Analysis
+- Live Donations
+- Pickup History
+
+---
+
+## 👥 Team Humanova
+
+## 👩‍💻 My Contributions
+
+**Siman Mulani – Project Concept & Development**
+
+- Conceptualized the MealBridge project idea.
+- Led the frontend development using HTML, CSS and JavaScript.
+- Developed the backend using Node.js and Express.js.
+- Worked on PostgreSQL database integration.
+- Collaborated on API development and GitHub version control.
+
+## 👥 Team Humanova
+
+- **Siman Mulani** – Project Concept & Frontend/Backend Development
+- **Bhagyashree Patil** – API Development and GitHub Collaboration
+- **Sidhika Pandilwar** – Presentation and Project Documentation
+
+*MealBridge was developed collaboratively as a team hackathon project.*
+---
+
+## ❤️ Built For
 
 **AI for Good Hackathon 2026**
 
-Reducing food waste through Artificial Intelligence and community collaboration.
+*Reducing food waste through Artificial Intelligence and community collaboration.*
 
 ---
 
-## ⭐ Thank You
-
-Every rescued meal is one step toward reducing food waste and helping communities.
-
-**Together, let's build a future where good food never goes to waste. 🌍❤️**
+⭐ Every rescued meal is a step toward a world where good food never goes to waste.
