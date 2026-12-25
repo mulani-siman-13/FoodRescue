@@ -1,8 +1,10 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
+import pool from "./db.js";
 import { GoogleGenAI } from "@google/genai";
 import multer from "multer";
+import authRouter from "./auth.js";
 
 dotenv.config();
 
@@ -18,10 +20,34 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use("/api/auth", authRouter);
 
 app.get("/", (req, res) => {
     res.send("MealBridge AI Server Running 🚀");
 });
+
+app.get("/test-db", async (req, res) => {
+    try {
+        const result = await pool.query(
+            "SELECT current_database()"
+        );
+
+        res.json({
+            success: true,
+            message: "PostgreSQL connected successfully!",
+            database: result.rows[0].current_database
+        });
+
+    } catch (error) {
+        console.error("Database connection error:", error);
+
+        res.status(500).json({
+            success: false,
+            message: "Database connection failed."
+        });
+    }
+});
+
 
 app.get("/test-ai", async (req, res) => {
     try {
@@ -130,6 +156,14 @@ res.json({
 
 const PORT = 3000;
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
+});
+
+server.on("close", () => {
+    console.log("Server was closed!");
+});
+
+server.on("error", (error) => {
+    console.error("Server error:", error);
 });
